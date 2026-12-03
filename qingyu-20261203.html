@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企业舆情监测报告 2026-12-03</title>
+<style>
+  :root{
+    --ink:#101828; --ink2:#344054; --muted:#667085; --line:#e4e7ec;
+    --bg:#f5f6f8; --card:#ffffff; --brand:#123a63; --brand2:#1b5c96;
+    --red:#c0392b; --amber:#b45309; --blue:#1d4ed8;
+    --redbg:#fdeceb; --amberbg:#fdf3e3; --bluebg:#eaf0fd;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.7; font-size:15px; -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+
+  /* header */
+  header{background:linear-gradient(135deg,#0f2f52 0%,#123a63 45%,#1b5c96 100%);color:#fff;padding:38px 0 30px;margin-bottom:22px}
+  header .wrap{padding-bottom:0}
+  .kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#a9c6e4;margin-bottom:10px}
+  h1{font-size:31px;font-weight:700;letter-spacing:.02em;line-height:1.3}
+  h1 span{font-weight:400;font-size:16px;color:#c9dcee;margin-left:10px;letter-spacing:0}
+  .win{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13.5px;color:#d6e4f2}
+  .win b{color:#fff;font-weight:600}
+  .win .dot{color:#5f83a8}
+
+  /* action bar */
+  .actionbar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+  .btn{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);
+    color:var(--brand);text-decoration:none;padding:9px 16px;border-radius:8px;font-size:13.5px;font-weight:600;
+    box-shadow:0 1px 2px rgba(16,24,40,.05);transition:.15s}
+  .btn:hover{border-color:var(--brand2);color:var(--brand2);box-shadow:0 2px 8px rgba(27,92,150,.15)}
+  .btn.ghost{background:transparent;color:var(--ink2);font-weight:500}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:30px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;position:relative;overflow:hidden}
+  .stat::after{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:var(--brand2);opacity:.85}
+  .stat .k{font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+  .stat .v{font-size:30px;font-weight:700;line-height:1.25;margin-top:4px;font-variant-numeric:tabular-nums}
+  .stat .u{font-size:12.5px;color:var(--muted);font-weight:400;margin-left:4px}
+  .stat.l1::after{background:var(--red)} .stat.l1 .v{color:var(--red)}
+  .stat.ind::after{background:#0f766e} .stat.ind .v{color:#0f766e}
+  .stat.node::after{background:var(--amber)} .stat.node .v{color:var(--amber)}
+
+  /* sections */
+  section{margin-bottom:34px}
+  .sechead{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+  .sechead .bar{width:4px;height:22px;border-radius:2px;background:var(--brand2)}
+  .sechead h2{font-size:19px;font-weight:700;letter-spacing:.01em}
+  .sechead .note{font-size:12.5px;color:var(--muted);margin-left:auto;text-align:right;line-height:1.5}
+  .sechead.sub .bar{background:#0f766e}
+  .sechead.aux .bar{background:#7c3aed}
+
+  /* item cards */
+  .item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:12px}
+  .item.lv1{border-left:3px solid var(--red)}
+  .item.lv2{border-left:3px solid var(--amber)}
+  .item.lv3{border-left:3px solid #94a3b8}
+  .row1{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .idx{font-size:12.5px;font-weight:700;color:#fff;background:var(--brand);border-radius:6px;
+    min-width:26px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+  .item.lv1 .idx{background:var(--red)} .item.lv2 .idx{background:var(--amber)} .item.lv3 .idx{background:#64748b}
+  .ttl{font-size:16.5px;font-weight:700;line-height:1.5;flex:1;min-width:220px}
+  .badge{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:20px;white-space:nowrap;letter-spacing:.04em}
+  .b1{color:var(--red);background:var(--redbg);border:1px solid #f5c6c0}
+  .b2{color:var(--amber);background:var(--amberbg);border:1px solid #f0d3a0}
+  .b3{color:#475569;background:#f1f5f9;border:1px solid #dbe2ea}
+  .tag{font-size:11.5px;color:var(--brand2);background:#eef4fa;border:1px solid #d7e5f3;
+    padding:2px 8px;border-radius:5px;white-space:nowrap}
+  .desc{color:var(--ink2);font-size:14.3px;margin:2px 0 12px}
+  .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:6px 18px;
+    border-top:1px dashed var(--line);padding-top:11px;font-size:13px}
+  .meta div{display:flex;gap:8px;min-width:0}
+  .meta .mk{color:var(--muted);flex:0 0 62px;text-align:justify;text-align-last:justify}
+  .meta .mv{color:var(--ink2);font-weight:500;word-break:break-word}
+  .meta .mv b{color:var(--ink);font-weight:600}
+  a.src{color:var(--brand2);text-decoration:none;border-bottom:1px solid #c3d8ea;word-break:break-all}
+  a.src:hover{color:var(--red);border-color:#eeb4ad}
+  .tm{font-variant-numeric:tabular-nums}
+
+  /* special block */
+  .zero{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+  .zero .zhead{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:#0f766e;margin-bottom:8px}
+  .zero ul{margin:6px 0 0 18px;color:var(--ink2);font-size:14px}
+  .zero li{margin-bottom:5px}
+
+  /* tracking */
+  .track{background:#fffdf7;border:1px solid #f2e4c2;border-radius:12px;padding:6px 20px 14px}
+  .titem{padding:12px 0;border-bottom:1px dashed #eee1c6}
+  .titem:last-child{border-bottom:none}
+  .titem h4{font-size:14.8px;font-weight:700;margin-bottom:4px;display:flex;gap:8px;align-items:center}
+  .titem h4 .num{color:var(--amber);font-variant-numeric:tabular-nums}
+  .titem p{font-size:13.6px;color:var(--ink2)}
+  .titem .sm{font-size:12.5px;color:var(--muted);margin-top:3px}
+
+  footer{border-top:1px solid var(--line);padding-top:18px;margin-top:8px;color:var(--muted);font-size:12.5px;line-height:1.8}
+  footer b{color:var(--ink2)}
+  .disc{background:#f9fafb;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:16px}
+
+  @media (max-width:760px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    h1{font-size:24px} h1 span{display:block;margin:6px 0 0}
+    .sechead{flex-wrap:wrap} .sechead .note{margin:0;text-align:left}
+    .meta{grid-template-columns:1fr}
+    .win{font-size:12.5px}
+  }
+  @media print{
+    body{background:#fff} header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .actionbar{display:none} .item,.stat,.zero,.track{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Enterprise Public Opinion Daily · 2026/12/03</div>
+    <h1>企业舆情监测报告<span>日化 / 快消重点 · 立白集团专项</span></h1>
+    <div class="win">
+      <span><b>监测窗口</b> 2026-12-01 08:01 — 2026-12-03 08:01（48小时）</span>
+      <span class="dot">|</span>
+      <span><b>收录</b> 13 条</span>
+      <span>主榜 <b>12</b></span>
+      <span>辅榜 <b>1</b></span>
+      <span>立白专项 <b>0</b></span>
+      <span class="dot">|</span>
+      <span><b>执行时刻</b> 2026-12-03 08:01</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="actionbar">
+    <a class="btn" href="qingyu-20261203.html" download>⬇ 下载本页 HTML</a>
+    <a class="btn ghost" href="https://github.com/caruso72/fenxi" target="_blank" rel="noopener">📚 历史归档</a>
+    <a class="btn ghost" href="https://caruso72.github.io/fenxi/" target="_blank" rel="noopener">🔗 在线报告</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">本期收录</div><div class="v">13<span class="u">条</span></div></div>
+    <div class="stat l1"><div class="k">一级舆情</div><div class="v">1<span class="u">条</span></div></div>
+    <div class="stat ind"><div class="k">涉及行业</div><div class="v">9<span class="u">类</span></div></div>
+    <div class="stat node"><div class="k">处置节点类</div><div class="v">12<span class="u">条</span></div></div>
+  </div>
+
+  <!-- ===== 主榜 ===== -->
+  <section>
+    <div class="sechead">
+      <div class="bar"></div>
+      <h2>🔨 处置节点舆情（主榜）</h2>
+      <div class="note">12 条 · 占收录 92.3% ｜ 时效基准：处置节点发布/发生时间（轨道一）</div>
+    </div>
+
+    <!-- 1 -->
+    <article class="item lv1">
+      <div class="row1">
+        <span class="idx">01</span>
+        <div class="ttl">千里香馄饨上海虹口门店被立案调查，品牌方解除授权终止合作</div>
+        <span class="badge b1">一级</span>
+        <span class="tag">餐饮</span>
+      </div>
+      <p class="desc">12月1日，网络视频显示上海虹口区新市北路一家千里香馄饨门店店员将宠物狗放上食品操作台，用抹布擦拭狗臀部后又以同一块抹布擦拭操作台及疑似餐具。虹口区市场监管局江湾所当日接举报后到场核查、固定证据，认定该店未落实食品安全主体责任，门店于1日下午停业整改，监管部门已立案调查。12月2日下午，千里香品牌发布声明，确认该门店严重违反《食品安全法》及品牌合作协议，即日起解除“千里香”品牌使用授权、终止全部合作并保留追责权利，同时启动全国门店食品安全专项整顿与突击巡检。</p>
+      <div class="meta">
+        <div><span class="mk">涉事企业</span><span class="mv"><b>千里香馄饨</b>（上海虹口新市北路授权门店）· 餐饮连锁</span></div>
+        <div><span class="mk">舆情分类</span><span class="mv">① 质量投诉（食品安全/门店卫生失守）</span></div>
+        <div><span class="mk">来源平台</span><span class="mv">央广网（上海频道）</span></div>
+        <div><span class="mk">节点时间</span><span class="mv tm"><b>2026-12-01 下午</b>（现场核查、责令停业并立案）</span></div>
+        <div><span class="mk">首发时间</span><span class="mv tm">2026-12-01（消费者社交平台发布视频）</span></div>
+        <div><span class="mk">来源链接</span><span class="mv"><a class="src" href="https://www.cnr.cn/shanghai/tt/20261202/t20261202_527890325.shtml" target="_blank" rel="noopener">cnr.cn／央广网</a></span></div>
+      </div>
+    </article>
+
+    <!-- 2 -->
+    <article class="item lv2">
+      <div class="row1">
+        <span class="idx">02</span>
+        <div class="ttl">OHBT 编造“280+篇SCI论文”等科研背书，广州歆选生物被罚1.5万元</div>
+        <span class="badge b2">二级</span>
+        <span class="tag">日化/化妆品</span>
+      </div>
+      <p class="desc">广州市白云区市场监管局对广州歆选生物科技有限公司作出行政处罚：该公司在“OHBT个人护理旗舰店”销售紫苏乳糖酸膜法杯精华液、软膜粉及蓬松洗发水时，宣称“280+篇SCI学术论文”“350+项国际发明专利”“4780+种科研成果报告”“全球9000+美容机构引入”等，均无法提供引证依据，被认定为自行编造；同时产品备案功效仅为保湿、舒缓、控油、清洁，却宣传美白、淡斑、抗皱、去屑、止痒等。监管部门责令停止发布违法广告、消除影响，罚款15000元。12月1日媒体披露后，该店铺同类宣传仍被指涉嫌虚假宣传。</p>
+      <div class="meta">
+        <div><span class="mk">涉事企业</span><span class="mv"><b>广州歆选生物科技有限公司</b>（OHBT）· 化妆品/电商美妆</span></div>
+        <div><span class="mk">舆情分类</span><span class="mv">② 广告争议（虚假宣传、编造科研依据）</span></div>
+        <div><span class="mk">来源平台</span><span class="mv">腾讯新闻（新京报贝壳财经）</span></div>
+        <div><span class="mk">节点时间</span><span class="mv tm"><b>2026-12-01</b>（处罚决定经国家企业信用信息公示系统公示并披露）</span></div>
+        <div><span class="mk">首发时间</span><span class="mv tm">2026-12-01（媒体首次报道）</span></div>
+        <div><span class="mk">来源链接</span><span class="mv"><a class="src" href="https://news.qq.com/rain/a/20261201A0A54F00" target="_blank" rel="noopener">news.qq.com</a></span></div>
+      </div>
+    </article>
+
+    <!-- 3 -->
+    <article class="item lv2">
+      <div class="row1">
+        <span class="idx">03</span>
+        <div class="ttl">“中国只有0.01%贵族能品尝”脐橙礼盒引争议，江西绿萌致歉下架并接受监管调查</div>
+        <span class="badge b2">二级</span>
+        <span class="tag">食品/农产品</span>
+      </div>
+      <p class="desc">“绿萌庄园”小程序一款8颗装脐橙礼盒售价188元，宣传语含“这8个橙子，中国等了50年”“中国只有0.01%的贵族有机会品尝”，被指宣扬阶层歧视、误导消费者。12月1日售卖链接下架；12月2日，江西绿萌农业发展有限公司发布声明致歉，称产品系分选精品果故定价较高，已第一时间停用该款礼盒、下架链接并自查整改，全力配合市场监管部门调查处理。事件由消费类媒体首发，随后被多家门户转载，形成广告合规讨论。</p>
+      <div class="meta">
+        <div><span class="mk">涉事企业</span><span class="mv"><b>江西绿萌农业发展有限公司</b>（绿萌庄园）· 农产品/生鲜电商</span></div>
+        <div><span class="mk">舆情分类</span><span class="mv">② 广告争议（不当文案/价值导向）</span></div>
+        <div><span class="mk">来源平台</span><span class="mv">重庆日报网（转南方都市报）</span></div>
+        <div><span class="mk">节点时间</span><span class="mv tm"><b>2026-12-02</b>（企业公开致歉、下架整改、接受调查）</span></div>
+        <div><span class="mk">首发时间</span><span class="mv tm">2026-11-30 前后（窗口外首发，节点落在窗口内）</span></div>
+        <div><span class="mk">来源链接</span><span class="mv"><a class="src" href="https://www.cqrb.cn/caijingzonghe/2026-12-02/2835922_pc.html" target="_blank" rel="noopener">cqrb.cn</a></span></div>
+      </div>
+    </article>
+
+    <!-- 4 -->
+    <article class="item lv3">
+      <div class="row1">
+        <span class="idx">04</span>
+        <div class="ttl">蓝漂5D香氛洗衣凝珠抽检去污力不合格，上海市场监管通报</div>
+        <span class="badge b3">三级</span>
+        <span class="tag">日化/洗涤用品</span>
+      </div>
+      <p class="desc">上海市市场监管局公布2026年洗衣凝珠产品质量监督抽查结果：抽查20批次，实体渠道8批次全部合格，电商渠道12批次中1批次不合格——标称四川蓝漂日用品有限公司生产的“蓝漂 Lam Pure 5D香氛洗衣凝珠”（250g/50颗，抖音商城抽样），不合格项目为“规定污布的去污力”。不合格产品已移交生产者、销售者所在地市场监管部门依法处理。同批抽查中，广州立白企业集团3批次凝珠产品全部合格。</p>
+      <div class="meta">
+        <div><span class="mk">涉事企业</span><span class="mv"><b>四川蓝漂日用品有限公司</b>（蓝漂）· 洗涤用品/电商白牌</span></div>
+        <div><span class="mk">舆情分类</span><span class="mv">① 质量投诉（监督抽查不合格）</span></div>
+        <div><span class="mk">来源平台</span><span class="mv">中国质量新闻网（上海市市场监管局）</span></div>
+        <div><span class="mk">节点时间</span><span class="mv tm"><b>2026-12-01 16:30</b>（抽查结果公告发布）</span></div>
+        <div><span class="mk">首发时间</span><span class="mv tm">2026-12-01 16:30（公告即首发）</span></div>
+        <div><span class="mk">来源链接</span><span class="mv"><a class="src" href="https://www.cqn.com.cn/ms/content/2026-12/01/content_9183184.htm" target="_blank" rel="noopener">cqn.com.cn</a></span></div>
+      </div>
+    </article>
+
+    <!-- 5 -->
+    <article class="item lv3">
+      <div class="row1">
+        <span class="idx">05</span>
+        <div class="ttl">生命汇（浙江）经营过期及无中文标签化妆品，被罚3万元</div>
+        <span class="badge b3">三级</span>
+        <span class="tag">日化/化妆品</span>
+      </div>
+      <p class="desc">杭州市拱墅区市场监管局公布行政处罚信息：2026年9月15日现场检查发现，生命汇（浙江）健康管理有限公司经营场所内多件 Aesop、宝格丽、伊索、欧舒丹等品牌化妆品存在超过使用期限、无中文标签问题，涉案24件（过期9件、无中文标签15件），主要用于美容经营的清洁、按摩辅助项目。该行为违反《化妆品监督管理条例》，被没收涉案化妆品24件并罚款30000元。处罚信息于12月2日经媒体披露。</p>
+      <div class="meta">
+        <div><span class="mk">涉事企业</span><span class="mv"><b>生命汇（浙江）健康管理有限公司</b>· 生活美容/化妆品使用</span></div>
+        <div><span class="mk">舆情分类</span><span class="mv">④ 企业违法经营（经营过期、无中文标签化妆品）</span></div>
+        <div><span class="mk">来源平台</span><span class="mv">腾讯新闻（半岛网）</span></div>
+        <div><span class="mk">节点时间</span><span class="mv tm"><b>2026-12-02</b>（处罚信息公示并披露）</span></div>
+        <div><span class="mk">首发时间</span><span class="mv tm">2026-12-02（处罚公示首发）</span></div>
+        <div><span class="mk">来源链接</span><span class="mv"><a class="src" href="https://news.qq.com/rain/a/20261202A09G8500" target="_blank" rel="noopener">news.qq.com</a></span></div>
+      </div>
+    </article>
+
+    <!-- 6 -->
+    <article class="item lv3">
+      <div class="row1">
+        <span class="idx">06</span>
+        <div class="ttl">亳州市富金药业生产销售劣药山茱萸，罚没18.87万元</div>
+        <span class="badge b3">三级</span>
+        <span class="tag">医药</span>
+      </div>
+      <p class="desc">安徽省药监局政府信息公开平台公示行政处罚信息：亳州市富金药业有限公司生产的山茱萸（批号251202）经检验不符合规定，构成生产销售劣药。依据《药品管理法》第一百一十七条第一款，被没收山茱萸712kg、没收违法所得及非法财物2.88万元，并处罚款16万元，合计罚没18.87万元。处罚决定书文号皖药监药处罚〔2026〕2-46号，12月2日经媒体转录披露。</p>
+      <div class="meta">
+        <div><span class="mk">涉事企业</span><span class="mv"><b>亳州市富金药业有限公司</b>· 中药饮片/医药制造</span></div>
+        <div><span class="mk">舆情分类</span><span class="mv">④ 企业违法经营（生产销售劣药）</span></div>
+        <div><span class="mk">来源平台</span><span class="mv">腾讯新闻（半岛网）</span></div>
+        <div><span class="mk">节点时间</span><span class="mv tm"><b>2026-12-02</b>（行政处罚信息公示披露）</span></div>
+        <div><span class="mk">首发时间</span><span class="mv tm">2026-12-02（公示首发）</span></div>
+        <div><span class="mk">来源链接</span><span class="mv"><a class="src" href="https://news.qq.com/rain/a/20261202A0AH0J00" target="_blank" rel="noopener">news.qq.com</a></span></div>
+      </div>
+    </article>
+
+    <!-- 7 -->
+    <article class="item lv3">
+      <div class="row1">
+        <span class="idx">07</span>
+        <div class="ttl">安徽百延堂制药生产劣药龙齿并违反药品GMP，罚没11.6万元</div>
+        <span class="badge b3">三级</span>
+        <span class="tag">医药</span>
+      </div>
+      <p class="desc">安徽省药监局公示：安徽百延堂制药有限公司生产销售的龙齿（批号2509012）不符合规定，且未遵守药品生产质量管理规范。依据《药品管理法》相关规定，被给予警告、没收违法生产销售的龙齿及非法财物，并处罚款11万元，合计罚没11.62万元。处罚决定书文号皖药监药处罚〔2026〕1-20号，12月2日经媒体披露。此为生产环节质量管理失效的典型个案。</p>
+      <div class="meta">
+        <div><span class="mk">涉事企业</span><span class="mv"><b>安徽百延堂制药有限公司</b>· 中药饮片/医药制造</span></div>
+        <div><span class="mk">舆情分类</span><span class="mv">④ 企业违法经营（劣药、违反GMP）</span></div>
+        <div><span class="mk">来源平台</span><span class="mv">腾讯新闻（半岛网）</span></div>
+        <div><span class="mk">节点时间</span><span class="mv tm"><b>2026-12-02</b>（行政处罚信息公示披露）</span></div>
+        <div><span class="mk">首发时间</span><span class="mv tm">2026-12-02（公示首发）</span></div>
+        <div><span class="mk">来源链接</span><span class="mv"><a class="src" href="https://news.qq.com/rain/a/20261202A0AGZ100" target="_blank" rel="noopener">news.qq.com</a></span></div>
+      </div>
+    </article>
+
+    <!-- 8 -->
+    <article class="item lv3">
+      <div class="row1">
+        <span class="idx">08</span>
+        <div class="ttl">上海宣北召回 nanaco-plus+ 耳钉30件，镍铅限量超标</div>
+        <span class="badge b3">三级</span>
+        <span class="tag">消费品/饰品</span>
+      </div>
+      <p class="desc">上海市市场监管局网站披露，上海宣北文化发展有限公司召回2022年5月、2023年5月生产的 nanaco-plus+ 牌糖果造型耳钉（型号1876）共30件。产品镍、铅元素限量不符合 GB 28480-2012《饰品 有害元素限量的规定》，可能对消费者身体健康造成伤害。企业将在销售门店张贴召回计划并安排退货，召回期自2026年12月2日至2027年3月1日。</p>
+      <div class="meta">
+        <div><span class="mk">涉事企业</span><span class="mv"><b>上海宣北文化发展有限公司</b>· 饰品/消费品零售</span></div>
+        <div><span class="mk">舆情分类</span><span class="mv">① 质量投诉（缺陷产品召回）</span></div>
+        <div><span class="mk">来源平台</span><span class="mv">中国质量新闻网（上海市市场监管局）</span></div>
+        <div><span class="mk">节点时间</span><span class="mv tm"><b>2026-12-01 16:25</b>（召回计划公告发布）</span></div>
+        <div><span class="mk">首发时间</span><span class="mv tm">2026-12-01 16:25（公告即首发）</span></div>
+        <div><span class="mk">来源链接</span><span class="mv"><a class="src" href="https://www.cqn.com.cn/ms/content/2026-12/01/content_9183147.htm" target="_blank" rel="noopener">cqn.com.cn</a></span></div>
+      </div>
+    </article>
+
+    <!-- 9 -->
+    <article class="item lv3">
+      <div class="row1">
+        <span class="idx">09</span>
+        <div class="ttl">无锡得宝召回 NDS-100×50 电热地毯65件，插线端子阻燃性能差</div>
+        <span class="badge b3">三级</span>
+        <span class="tag">小家电</span>
+      </div>
+      <p class="desc">江苏省缺陷产品管理技术中心披露，无锡得宝居家科技有限公司召回2026年10月3日至10月31日制造的 NDS-100×50 型电热地毯65件。该产品温控器与发热体接插件阻燃性能差，长时间使用可能致绝缘材料变形、载流导线短路或外露，存在着火、触电风险。企业将通过天猫“暖大师旗舰店”免费更换符合标准要求的插线端子，消费者可在线查询是否在受影响范围内。</p>
+      <div class="meta">
+        <div><span class="mk">涉事企业</span><span class="mv"><b>无锡得宝居家科技有限公司</b>· 小家电/电热产品</span></div>
+        <div><span class="mk">舆情分类</span><span class="mv">① 质量投诉（缺陷产品召回）</span></div>
+        <div><span class="mk">来源平台</span><span class="mv">中国质量新闻网（江苏省缺陷产品管理技术中心）</span></div>
+        <div><span class="mk">节点时间</span><span class="mv tm"><b>2026-12-01</b>（召回计划公告发布）</span></div>
+        <div><span class="mk">首发时间</span><span class="mv tm">2026-12-01（公告即首发）</span></div>
+        <div><span class="mk">来源链接</span><span class="mv"><a class="src" href="https://www.cqn.com.cn/ms/content/2026-12/01/content_9183173.htm" target="_blank" rel="noopener">cqn.com.cn</a></span></div>
+      </div>
+    </article>
+
+    <!-- 10 -->
+    <article class="item lv3">
+      <div class="row1">
+        <span class="idx">10</span>
+        <div class="ttl">阜宁南北弟兄召回“假水”儿童玩具5100件，硼元素迁移量过高</div>
+        <span class="badge b3">三级</span>
+        <span class="tag">玩具/儿童用品</span>
+      </div>
+      <p class="desc">盐城市市场监管局披露，阜宁县南北弟兄贸易有限公司主动报告召回计划，召回2026年9月1日至10月20日生产的“假水”儿童玩具（500ml）5100件。该产品硼元素可迁移量过高，可能影响儿童身体健康。企业将为消费者免费更换符合安全要求的其他类别玩具，或办理退货退款，消费者可通过网店与客服热线核实批次。</p>
+      <div class="meta">
+        <div><span class="mk">涉事企业</span><span class="mv"><b>阜宁县南北弟兄贸易有限公司</b>· 儿童玩具/电商</span></div>
+        <div><span class="mk">舆情分类</span><span class="mv">① 质量投诉（缺陷产品召回）</span></div>
+        <div><span class="mk">来源平台</span><span class="mv">盐城市市场监督管理局官网</span></div>
+        <div><span class="mk">节点时间</span><span class="mv tm"><b>2026-12-01</b>（召回信息公示）</span></div>
+        <div><span class="mk">首发时间</span><span class="mv tm">2026-12-01（公示首发）</span></div>
+        <div><span class="mk">来源链接</span><span class="mv"><a class="src" href="https://scjgj.yancheng.gov.cn/art/2026/12/1/art_21470_4472415.html" target="_blank" rel="noopener">scjgj.yancheng.gov.cn</a></span></div>
+      </div>
+    </article>
+
+    <!-- 11 -->
+    <article class="item lv3">
+      <div class="row1">
+        <span class="idx">11</span>
+        <div class="ttl">兵团公布广告监管典型案例：抖音店铺面膜宣称“修复受损肌肤”被罚</div>
+        <span class="badge b3">三级</span>
+        <span class="tag">化妆品零售</span>
+      </div>
+      <p class="desc">新疆生产建设兵团市场监管局公布2026年网络交易和广告监管第二批典型案例。新星市某干果百货店在抖音店铺发布面膜广告，宣称产品具备“修复受损肌肤”功效，但产品标签未标注该功效、当事人亦无法提供功效证明材料，违反《广告法》第四条、第二十八条，被责令停止发布广告、消除影响并罚款1000元。同批案例还涉及驾培、乳制品“无糖”宣称等虚假广告。</p>
+      <div class="meta">
+        <div><span class="mk">涉事企业</span><span class="mv"><b>新星市某干果百货店</b>（抖音店铺）· 化妆品网络零售</span></div>
+        <div><span class="mk">舆情分类</span><span class="mv">② 广告争议（功效宣称无依据）</span></div>
+        <div><span class="mk">来源平台</span><span class="mv">新疆生产建设兵团市场监管局官网</span></div>
+        <div><span class="mk">节点时间</span><span class="mv tm"><b>2026-12-02</b>（典型案例通报发布）</span></div>
+        <div><span class="mk">首发时间</span><span class="mv tm">2026-12-02（通报首发）</span></div>
+        <div><span class="mk">来源链接</span><span class="mv"><a class="src" href="http://sjj.xjbt.gov.cn/c/2026-12-02/8518449.shtml" target="_blank" rel="noopener">sjj.xjbt.gov.cn</a></span></div>
+      </div>
+    </article>
+
+    <!-- 12 -->
+    <article class="item lv3">
+      <div class="row1">
+        <span class="idx">12</span>
+        <div class="ttl">莆田婴幼儿用品专项抽查：2批次婴幼儿用纸巾纸不合格</div>
+        <span class="badge b3">三级</span>
+        <span class="tag">纸品/婴童用品</span>
+      </div>
+      <p class="desc">莆田市市场监管局公告2026年度流通领域婴幼儿用品及民生相关产品抽查结果：共抽查童鞋、婴儿纸尿裤、婴幼儿用塑料奶瓶、婴幼儿用纸巾纸、成人纸尿裤、卫生巾（护垫）、电线等60批次，58批次合格，合格率96.67%；不合格2批次均为婴幼儿用纸巾纸，项目为灰分、纵向湿抗张强度。不合格商品已按相关规定依法处理，涉及品牌与经销主体详见公告附件。</p>
+      <div class="meta">
+        <div><span class="mk">涉事企业</span><span class="mv">流通环节婴童纸品经销主体（2批次，具名见公告附件）· 纸品/婴童用品</span></div>
+        <div><span class="mk">舆情分类</span><span class="mv">① 质量投诉（监督抽查不合格）</span></div>
+        <div><span class="mk">来源平台</span><span class="mv">中国质量新闻网（莆田市市场监管局）</span></div>
+        <div><span class="mk">节点时间</span><span class="mv tm"><b>2026-12-02</b>（抽查结果公告发布）</span></div>
+        <div><span class="mk">首发时间</span><span class="mv tm">2026-12-02（公告即首发）</span></div>
+        <div><span class="mk">来源链接</span><span class="mv"><a class="src" href="https://www.cqn.com.cn/ms/content/2026-12/02/content_9183359.htm" target="_blank" rel="noopener">cqn.com.cn</a></span></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===== 立白专项 ===== -->
+  <section>
+    <div class="sechead sub">
+      <div class="bar"></div>
+      <h2>🎯 立白专项</h2>
+      <div class="note">独立板块 · 不占主/辅榜配比 ｜ 对象：立白集团、朝云集团（06606.HK）及旗下品牌</div>
+    </div>
+    <div class="zero">
+      <div class="zhead">本期无新增节点（0 条）</div>
+      <ul>
+        <li><b>监管与抽检核查：</b>12月1日上海市监局洗衣凝珠抽查中，广州立白企业集团3批次产品（6合1天然洗衣凝珠、麦臻选3in1多效、麦臻选强效除菌）全部合格；同批洗衣粉抽查中“立白大师香氛天然无磷洗衣粉”合格，未出现旗下产品不合格记录。</li>
+        <li><b>投诉与舆情核查：</b>黑猫投诉站内“立白”“好爸爸”近期可见投诉以物流破损、促销价差、个别渠道疑似假货为主，无集体投诉或投诉量激增信号，无新增企业公开回应。</li>
+        <li><b>家族与资本层面：</b>未检索到陈凯旋、陈凯臣及家族成员在窗口内的纠纷、诉讼、股权财产类新节点；朝云集团（06606.HK）窗口内无应披露负面公告。</li>
+        <li><b>说明：</b>窗口内出现的立白相关正向报道（央视《中国品牌档案》专访）不属负面舆情，未计入。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 辅榜 ===== -->
+  <section>
+    <div class="sechead aux">
+      <div class="bar"></div>
+      <h2>🆕 当日新发（辅榜）</h2>
+      <div class="note">1 条 · 占收录 7.7% ｜ 时效基准：事件首次曝光时间（轨道二）</div>
+    </div>
+
+    <article class="item lv3">
+      <div class="row1">
+        <span class="idx">A1</span>
+        <div class="ttl">长沙笨罗卜门店被曝后厨人员用操作台抹布擦鞋，门店承认并称监管已介入</div>
+        <span class="badge b3">三级</span>
+        <span class="tag">餐饮</span>
+      </div>
+      <p class="desc">12月1日，有消费者在社交平台发帖称，11月27日在长沙笨罗卜浏阳菜馆麻园湾店等餐时，隔着玻璃看到后厨工作人员直接拿操作台面上的抹布擦鞋，而该抹布用于接触食材器具。12月2日，门店向媒体证实此事确实存在，称员工做法违规、正在积极处理，“相关部门也在对我们进行监督”。该品牌在湖南、湖北、深圳共开设15家门店，属区域网红餐饮，事件处于曝光初期，尚无监管处罚结论。</p>
+      <div class="meta">
+        <div><span class="mk">涉事企业</span><span class="mv"><b>笨罗卜浏阳菜馆</b>（长沙麻园湾直营店）· 餐饮连锁</span></div>
+        <div><span class="mk">舆情分类</span><span class="mv">① 质量投诉（后厨操作不规范）</span></div>
+        <div><span class="mk">来源平台</span><span class="mv">新浪新闻（合新闻）</span></div>
+        <div><span class="mk">节点时间</span><span class="mv tm"><b>2026-12-01</b>（消费者首次曝光）｜12-02 门店回应</span></div>
+        <div><span class="mk">首发时间</span><span class="mv tm">2026-12-01（社交平台首发，窗口内）</span></div>
+        <div><span class="mk">来源链接</span><span class="mv"><a class="src" href="https://k.sina.com.cn/article_1856446532_6ea72044027029fsy.html" target="_blank" rel="noopener">k.sina.com.cn</a></span></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===== 持续跟踪 ===== -->
+  <section>
+    <div class="sechead">
+      <div class="bar" style="background:#b45309"></div>
+      <h2>⏳ 持续跟踪</h2>
+      <div class="note">3 条 · 窗口内无新节点或节点时间待确认，<b>不占收录数</b></div>
+    </div>
+    <div class="track">
+      <div class="titem">
+        <h4><span class="num">01</span>广东汕头和平镇化妆品造假产业链被暗访曝光，当地已查封场所</h4>
+        <p>新京报我们视频记者暗访发现，当地民房内形成“原料分散运入—夜间投递快递车—线上高频换店”的假冒化妆品完整闭环，涉及 SK-II、赫莲娜、古驰等品牌非法灌装贴牌；调查期间记者遭盯梢及冒充派出所人员电话威胁，报警后中间人要求“私了”。据报道，当地已查封涉嫌造假场所、涉事人员被停职调查。</p>
+        <p class="sm">跟踪要点：查封与立案的官方通报口径、涉事主体是否具备化妆品生产许可、假冒品流向平台的责任认定。因官方通报全文与准确时点未获取，本期未计入主榜。</p>
+      </div>
+      <div class="titem">
+        <h4><span class="num">02</span>“优思益”进口保健品事件：三部门约谈抖音、淘天、小红书，平台整改待落地</h4>
+        <p>央视此前曝光“优思益”叶黄素产品海外注册地为汽修站、品牌故事编造、国际奖项购买，广东市场监管、海关、公安已对所属广州雅拉源健康产业有限公司展开调查。国务院食安办、市场监管总局、海关总署随后对3家平台企业进行约谈，要求严格落实主体责任、加强审核把关；小红书尚未公布退款等处理措施。</p>
+        <p class="sm">跟踪要点：约谈的具体日期与通报原文、平台退款方案、涉事营销策划公司（杭州索象）查处进展。因约谈时点无法确认落在本窗口，本期列入跟踪。</p>
+      </div>
+      <div class="titem">
+        <h4><span class="num">03</span>桂林南药盐酸莫西沙星片被取消集采中选资格，暂停申报约18个月</h4>
+        <p>国家组织药品联合采购办公室11月23日公告，复星医药旗下桂林南药该品种3批次抽检不符合规定（溶出度），被取消中选资格、列入“违规名单”，暂停参与国家集采申报资格至2028年5月22日；企业5月已启动三级召回。</p>
+        <p class="sm">跟踪要点：复星医药后续公告与品种收入影响、其他批次质量稳定性。节点在窗口前，按持续跟踪保留。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="disc">
+      <b>合规声明：</b>本报告信息均来自监管部门官网、央媒及主流媒体公开报道，仅作企业舆情监测与风险提示之用，不构成对任何企业的事实认定或法律评价。涉及食品安全、消费纠纷等个案，最终结论以监管部门的调查处理结果为准；报告不对未成年人、受害者及相关个人作任何可识别信息披露，不渲染细节、不传播未经证实信息。收录条目以“处置节点发布时间”或“首次曝光时间”为时效基准，转载与热搜上榜时间不作为收录依据；无法确认精确时间的线索一律剔除或列入持续跟踪。
+    </div>
+    <div>
+      <b>监测范围：</b>监管官网（国家企业信用信息公示系统、市场监管总局及省市局、药监局、证监会/交易所、消协、网信办）+ 主流门户与社交平台。<br>
+      <b>制表：</b>企业舆情监测日报自动任务 ｜ <b>窗口：</b>2026-12-01 08:01 — 2026-12-03 08:01 ｜ <b>收录：</b>13 条（主榜 12 / 辅榜 1 / 立白专项 0）
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
