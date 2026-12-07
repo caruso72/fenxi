@@ -3,48 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>企业舆情监测报告 2026-12-06</title>
+<title>企业舆情监测报告 2026-12-07</title>
 <style>
-  :root{--red:#d93026;--orange:#e8710a;--blue:#1a66c2;--green:#1a8a4a;--bg:#f4f6fa;--card:#ffffff;--ink:#232a33;--muted:#69758a;--line:#e3e8f0;}
-  *{margin:0;padding:0;box-sizing:border-box;}
-  body{font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;}
-  .wrap{max-width:980px;margin:0 auto;padding:24px 16px 48px;}
-  header{background:linear-gradient(135deg,#12233f 0%,#1d3a6b 60%,#274a86 100%);color:#fff;border-radius:14px;padding:28px 30px;margin-bottom:20px;}
-  header h1{font-size:26px;letter-spacing:2px;margin-bottom:10px;}
-  header .sub{font-size:13px;color:#c9d6ee;}
-  header .win{margin-top:12px;font-size:14px;background:rgba(255,255,255,.10);display:inline-block;padding:6px 14px;border-radius:8px;}
-  header .win b{color:#ffd25e;}
-  .toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;}
-  .toolbar a{display:inline-block;padding:9px 18px;border-radius:8px;font-size:14px;text-decoration:none;font-weight:600;}
-  .btn-dl{background:var(--blue);color:#fff;}
-  .btn-his{background:#eef2f8;color:#2b3c5c;border:1px solid var(--line);}
-  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px;}
-  .card{background:var(--card);border-radius:12px;padding:18px;text-align:center;box-shadow:0 2px 8px rgba(30,45,70,.06);border-top:3px solid var(--blue);}
+  :root{--c1:#d93025;--c2:#e8a100;--c3:#3f7fd4;--bg:#f5f7fa;--card:#fff;--ink:#222;--sub:#666;--line:#e5e9f0;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;}
+  .wrap{max-width:1080px;margin:0 auto;padding:16px;}
+  header{background:linear-gradient(135deg,#1f3a5f,#2b5c8f);color:#fff;border-radius:12px;padding:28px 26px;margin-bottom:16px;}
+  header h1{font-size:26px;letter-spacing:2px;}
+  header .win{margin-top:8px;font-size:14px;opacity:.92;}
+  header .totals{margin-top:10px;font-size:14px;}
+  header .totals b{font-size:18px;color:#ffd76e;}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;}
+  .toolbar a{display:inline-block;padding:9px 16px;border-radius:8px;font-size:14px;text-decoration:none;font-weight:600;}
+  .btn-dl{background:#2b5c8f;color:#fff;}
+  .btn-his{background:#fff;color:#1f3a5f;border:1px solid var(--line);}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+  .card{background:var(--card);border-radius:10px;padding:16px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.06);}
   .card .num{font-size:30px;font-weight:800;}
-  .card .lab{font-size:13px;color:var(--muted);margin-top:4px;}
-  .card.c1{border-color:var(--blue);} .card.c1 .num{color:var(--blue);}
-  .card.c2{border-color:var(--red);} .card.c2 .num{color:var(--red);}
-  .card.c3{border-color:var(--green);} .card.c3 .num{color:var(--green);}
-  .card.c4{border-color:var(--orange);} .card.c4 .num{color:var(--orange);}
-  h2.section{font-size:20px;margin:30px 0 14px;padding-left:12px;border-left:5px solid var(--blue);}
-  h2.section.libai{border-color:#c2185b;} h2.section.fu{border-color:var(--green);} h2.section.track{border-color:#8a6d1a;}
-  .item{background:var(--card);border-radius:12px;padding:18px 20px;margin-bottom:14px;box-shadow:0 2px 8px rgba(30,45,70,.06);}
-  .item .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;}
-  .item h3{font-size:16px;line-height:1.5;}
-  .lv{flex-shrink:0;font-size:12px;font-weight:700;padding:3px 12px;border-radius:999px;color:#fff;}
-  .lv1{background:var(--red);} .lv2{background:var(--orange);} .lv3{background:var(--blue);}
-  .fields{margin-top:12px;display:grid;grid-template-columns:1fr;gap:6px;font-size:14px;}
-  .fields .row{display:flex;gap:6px;}
-  .fields .k{flex-shrink:0;color:var(--muted);min-width:118px;}
-  .fields .v{color:var(--ink);word-break:break-all;}
-  .fields a{color:var(--blue);text-decoration:none;}
-  .fields a:hover{text-decoration:underline;}
-  .tag{display:inline-block;background:#eef2f8;color:#33507a;border-radius:5px;padding:1px 8px;font-size:12px;margin-right:6px;}
-  .nodata{background:#fff8e6;border:1px dashed #d9b64a;border-radius:12px;padding:18px 20px;color:#7a5c14;font-size:14px;}
-  .track-item{background:#fffdf3;border:1px solid #ecdfad;}
-  footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);}
-  footer p{margin-bottom:6px;}
-  @media(max-width:640px){.cards{grid-template-columns:repeat(2,1fr);}.fields .k{min-width:96px;}}
+  .card .lab{font-size:13px;color:var(--sub);margin-top:2px;}
+  .n-blue{color:#2b5c8f;} .n-red{color:var(--c1);} .n-gold{color:var(--c2);} .n-green{color:#2e8b57;}
+  h2.sec{font-size:20px;margin:26px 0 12px;padding-left:10px;border-left:5px solid #2b5c8f;}
+  .item{background:var(--card);border-radius:10px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+  .item .head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .item .idx{display:inline-block;min-width:26px;text-align:center;background:#1f3a5f;color:#fff;border-radius:6px;font-size:13px;font-weight:700;padding:2px 6px;}
+  .item h3{font-size:16px;flex:1;min-width:240px;}
+  .lv{display:inline-block;padding:2px 10px;border-radius:12px;color:#fff;font-size:12px;font-weight:700;}
+  .lv1{background:var(--c1);} .lv2{background:var(--c2);} .lv3{background:var(--c3);}
+  table.f{width:100%;border-collapse:collapse;margin-top:10px;font-size:13.5px;}
+  table.f td{border-top:1px solid var(--line);padding:6px 8px;vertical-align:top;}
+  table.f td.k{width:118px;color:var(--sub);white-space:nowrap;background:#fafbfd;font-weight:600;}
+  .link a{color:#2b5c8f;word-break:break-all;}
+  .track{background:#fffdf5;border:1px dashed #d9b44a;border-radius:10px;padding:16px 18px;margin-bottom:14px;}
+  .track li{margin:6px 0 6px 18px;font-size:14px;}
+  footer{margin:30px 0 12px;padding:16px;background:#eef1f6;border-radius:10px;font-size:12.5px;color:#555;}
+  .note{background:#eef6ee;border:1px solid #b9d8b9;border-radius:10px;padding:12px 16px;font-size:14px;margin-bottom:14px;color:#2e5c2e;}
+  @media(max-width:720px){.cards{grid-template-columns:repeat(2,1fr);}table.f td.k{width:96px;}}
 </style>
 </head>
 <body>
@@ -52,146 +46,195 @@
 
 <header>
   <h1>企业舆情监测报告</h1>
-  <div class="sub">日报 · 国内媒体平台 / 监管官网 / 自媒体 · 日化快消重点 · 立白集团专项</div>
-  <div class="win">统计窗口：<b>2026-12-04 08:00 至 2026-12-06 08:00</b>（跨48小时，T=执行时刻）</div>
-  <div class="win" style="margin-top:8px;">收录：<b>8 条</b>　主榜（处置节点）6 条 ｜ 辅榜（当日新发）1 条 ｜ 立白专项 0 条</div>
+  <div class="win">监测窗口：2026-12-05 08:02 — 2026-12-07 08:02（T-48h，基准时刻精确到小时）</div>
+  <div class="totals">
+    本期收录 <b>11</b> 条 ｜ 处置节点·主榜 <b>8</b> 条 ｜ 当日新发·辅榜 <b>3</b> 条 ｜ 🎯立白专项 <b>0</b> 条（本期无新增节点）
+  </div>
 </header>
 
 <div class="toolbar">
-  <a class="btn-dl" href="qingyu-20261206.html" download>⬇ 下载本页HTML</a>
-  <a class="btn-his" href="https://github.com/caruso72/fenxi" target="_blank" rel="noopener">📚 历史归档</a>
+  <a class="btn-dl" href="qingyu-20261207.html" download>⬇ 下载本页HTML</a>
+  <a class="btn-his" href="https://github.com/caruso72/fenxi" target="_blank">📚 历史归档</a>
 </div>
 
 <div class="cards">
-  <div class="card c1"><div class="num">8</div><div class="lab">收录条数</div></div>
-  <div class="card c2"><div class="num">3</div><div class="lab">一级舆情条数</div></div>
-  <div class="card c3"><div class="num">5</div><div class="lab">涉及行业数</div></div>
-  <div class="card c4"><div class="num">6</div><div class="lab">处置节点类条数</div></div>
+  <div class="card"><div class="num n-blue">11</div><div class="lab">收录总数</div></div>
+  <div class="card"><div class="num n-red">3</div><div class="lab">一级舆情条数</div></div>
+  <div class="card"><div class="num n-gold">8</div><div class="lab">涉及行业数</div></div>
+  <div class="card"><div class="num n-green">8</div><div class="lab">处置节点类条数</div></div>
 </div>
 
-<h2 class="section">🔨 处置节点舆情（主榜，6条）</h2>
+<h2 class="sec">🔨 处置节点舆情（主榜）</h2>
+<div class="note">主榜收录口径：窗口内出现处置节点（处罚公示/监管查处、央媒与监管通报、消协约谈批评、集体投诉爆发、企业回应公告等），节点在 [12-05 08:02, 12-07 08:02] 内即收录，不受事件最初发生时间限制。本期主榜占收录总数 72.7%。</div>
 
 <div class="item">
-  <div class="top"><h3>1. 央视《焦点访谈》曝光贵州六盘水煤矿安全造假：煤矿蒙蔽瓦斯探头、检测机构出具1万余份虚假报告</h3><span class="lv lv1">一级</span></div>
-  <div class="fields">
-    <div class="row"><span class="k">事件概述：</span><span class="v">12月5日晚央视《焦点访谈》播出《数据造假 隐患重重》，点名六盘水杨家寨煤矿为逃避监管人为挪动甲烷传感器掩盖瓦斯超限，该矿已被责令停产整顿5日、罚款165万元，两名涉案人员以危险作业罪分别判处有期徒刑7个月和6个月；六盘水安达仪器仪表校验咨询服务有限公司无资质冒用他司资质，2021—2023年向37家煤矿出具1万余份虚假检测报告，相关涉案人员因合同诈骗罪、虚开发票罪被判刑。</span></div>
-    <div class="row"><span class="k">涉事企业及行业：</span><span class="v">杨家寨煤矿、六盘水安达仪器仪表校验咨询服务有限公司（煤炭开采／矿用设备检测）</span></div>
-    <div class="row"><span class="k">舆情分类：</span><span class="v"><span class="tag">③生产安全</span><span class="tag">④企业违法经营</span></span></div>
-    <div class="row"><span class="k">来源平台：</span><span class="v">央视《焦点访谈》（央视网）</span></div>
-    <div class="row"><span class="k">来源链接：</span><span class="v"><a href="https://tv.cctv.com/2026/12/05/VIDEU7IHMQ6gpMvIVDDxbKxs261205.shtml" target="_blank" rel="noopener">央视网《焦点访谈》20261205 数据造假 隐患重重</a></span></div>
-    <div class="row"><span class="k">舆情等级：</span><span class="v">一级（央媒点名+涉矿工人身安全+刑事追责）</span></div>
-    <div class="row"><span class="k">节点时间：</span><span class="v">2026-12-05 20:00（央视播出日）</span></div>
-    <div class="row"><span class="k">事件首发时间：</span><span class="v">2026-05（瓦斯超限及监管查处发生，12-05央媒集中曝光）</span></div>
-  </div>
-</div>
-
-<div class="item">
-  <div class="top"><h3>2. 市场监管总局通报67批次食品抽检不合格：多企产品总砷超标、霉菌超标、添加剂违规，已组织核查处置</h3><span class="lv lv1">一级</span></div>
-  <div class="fields">
-    <div class="row"><span class="k">事件概述：</span><span class="v">市场监管总局办公厅12月4日公布《关于67批次食品抽检不合格情况的通报》：抽检2289批次检出67批次不合格，涉及安徽贝乐也食品科技有限公司海苔酥脆松（总砷0.591mg/kg超标）、安徽修宸健康产业发展有限公司肉谷蔬全膳营养粉（霉菌超标）等多家企业产品，不合格项目含添加剂超量、菌落总数超标、兽药残留等，各省级市场监管部门已组织核查处置。</span></div>
-    <div class="row"><span class="k">涉事企业及行业：</span><span class="v">安徽贝乐也食品科技有限公司、安徽修宸健康产业发展有限公司、山东德州润泽扒鸡食品有限公司等67批次对应生产经营主体（食品饮料）</span></div>
-    <div class="row"><span class="k">舆情分类：</span><span class="v"><span class="tag">①质量投诉</span><span class="tag">④企业违法经营</span></span></div>
-    <div class="row"><span class="k">来源平台：</span><span class="v">市场监管总局（央视网转发）</span></div>
-    <div class="row"><span class="k">来源链接：</span><span class="v"><a href="https://news.cctv.com/2026/12/05/ARTIwyNWAsDgXzcw3iILpZle261205.shtml" target="_blank" rel="noopener">央视网：市场监管总局通报67批次食品抽检不合格情况</a></span></div>
-    <div class="row"><span class="k">舆情等级：</span><span class="v">一级（国家级监管通报+央媒报道+涉及面广）</span></div>
-    <div class="row"><span class="k">节点时间：</span><span class="v">2026-12-04（总局办公厅通报公布日）</span></div>
-    <div class="row"><span class="k">事件首发时间：</span><span class="v">2026-12-04（通报公布日）</span></div>
-  </div>
+  <div class="head"><span class="idx">1</span><h3>三部门联合通报：40款App违法违规收集使用个人信息，学习通、铁路95306等在列</h3><span class="lv lv1">一级</span></div>
+  <table class="f">
+    <tr><td class="k">事件概述</td><td>根据中央网信办、工业和信息化部、公安部联合部署的2026年个人信息保护系列专项行动，经公安部计算机信息系统安全产品质量监督检验中心检测，40款移动应用存在违法违规收集使用个人信息问题被集中通报，涉及未公开收集使用规则10款、未经用户同意收集27款（含《学习通》《铁路95306》《快速问医生》等知名应用）、未列明向第三方提供信息7款、未同步告知敏感信息收集目的5款。</td></tr>
+    <tr><td class="k">涉事企业及行业</td><td>超星（学习通）、国铁吉讯等40款应用运营方；互联网/在线教育/出行等多行业</td></tr>
+    <tr><td class="k">舆情分类</td><td>④企业违法经营</td></tr>
+    <tr><td class="k">来源平台</td><td>澎湃新闻（转国家网络与信息安全信息通报中心）</td></tr>
+    <tr><td class="k">来源链接</td><td class="link"><a href="https://www.thepaper.cn/newsDetail_forward_34639832" target="_blank">https://www.thepaper.cn/newsDetail_forward_34639832</a></td></tr>
+    <tr><td class="k">舆情等级</td><td>一级（国家级监管通报、涉多款全国知名应用、全网广泛转载）</td></tr>
+    <tr><td class="k">节点时间</td><td>2026-12-06（通报发布/央媒披露）</td></tr>
+    <tr><td class="k">事件首发时间</td><td>2026-12-06（通报发布当日即曝光）</td></tr>
+  </table>
 </div>
 
 <div class="item">
-  <div class="top"><h3>3. 德佑湿厕纸黑猫平台投诉达151条：异物、虫卵、掉棉絮等问题集中，母公司逸祥科技冲刺IPO品控受质疑</h3><span class="lv lv2">二级</span></div>
-  <div class="fields">
-    <div class="row"><span class="k">事件概述：</span><span class="v">据极目新闻12月5日报道，德佑母公司杭州逸祥科技冲刺“湿厕纸第一股”之际，截至12月4日黑猫投诉平台含“德佑湿厕纸”搜索词的投诉达151条，集中指向产品混有异物、虫卵、掉棉絮等质量问题，营销高投入与品控争议并存，引发媒体与投资者关注。</span></div>
-    <div class="row"><span class="k">涉事企业及行业：</span><span class="v">杭州逸祥科技有限公司（德佑品牌）（日化／个人护理）</span></div>
-    <div class="row"><span class="k">舆情分类：</span><span class="v"><span class="tag">①质量投诉</span></span></div>
-    <div class="row"><span class="k">来源平台：</span><span class="v">极目新闻（腾讯新闻转载）／黑猫投诉</span></div>
-    <div class="row"><span class="k">来源链接：</span><span class="v"><a href="https://news.qq.com/rain/a/20261205A0BQJL00" target="_blank" rel="noopener">腾讯新闻：德佑母公司冲刺“湿厕纸第一股”，营销与品控考题待解</a></span></div>
-    <div class="row"><span class="k">舆情等级：</span><span class="v">二级（多家媒体报道、知名品牌、集中投诉）</span></div>
-    <div class="row"><span class="k">节点时间：</span><span class="v">2026-12-05（媒体报道集中曝光，统计截至12-04）</span></div>
-    <div class="row"><span class="k">事件首发时间：</span><span class="v">2026-12-05（本轮集中曝光日）</span></div>
-  </div>
+  <div class="head"><span class="idx">2</span><h3>株洲查获5.6吨问题冻猪肉，检出病毒核酸阳性，案件移送公安机关立案侦办</h3><span class="lv lv1">一级</span></div>
+  <table class="f">
+    <tr><td class="k">事件概述</td><td>湖南株洲市场监管部门联合执法查获一批共5.6吨疑似问题冻猪肉，采购方现场发现货品异常当即拒收并举报；经抽样检测，该批次冻猪肉检出猪繁殖与呼吸综合征病毒核酸阳性，属不合格病害肉品。执法部门当场查封全部问题货品，溯源追查上游供货渠道，案件已正式移送公安机关立案侦办。</td></tr>
+    <tr><td class="k">涉事企业及行业</td><td>涉案冻肉供货/流通经营主体；肉类流通、食品行业</td></tr>
+    <tr><td class="k">舆情分类</td><td>⑤社会公共安全（涉食品安全违法犯罪）</td></tr>
+    <tr><td class="k">来源平台</td><td>微信公众号「食品舆情观察」周报汇总（12-06事件）</td></tr>
+    <tr><td class="k">来源链接</td><td class="link"><a href="https://mp.weixin.qq.com/s?__biz=Mzg4OTU5NDYzMg==&mid=2247484335&idx=1&sn=38d60c1ce8d68d2b96679db85c8f04c2&chksm=cee564a8eca47cc7fd4c35e0307d3549121bc4de52db6b77a2e73dd9712937b838a2ef471bfa#rd" target="_blank">mp.weixin.qq.com（食品舆情观察 2026.11.30-12.06）</a></td></tr>
+    <tr><td class="k">舆情等级</td><td>一级（涉人身安全与违法犯罪、监管立案移送公安）</td></tr>
+    <tr><td class="k">节点时间</td><td>2026-12-06（查获处置并移送公安）</td></tr>
+    <tr><td class="k">事件首发时间</td><td>2026-12-06</td></tr>
+  </table>
 </div>
 
 <div class="item">
-  <div class="top"><h3>4. 天山股份年报虚增利润1.5亿元被罚，12月4日起股票简称变更为“ST天山”</h3><span class="lv lv2">二级</span></div>
-  <div class="fields">
-    <div class="row"><span class="k">事件概述：</span><span class="v">天山材料股份有限公司（000877）2024年年报虚增利润总额约1.50亿元（占披露利润总额148.26%）存在虚假记载，新疆证监局拟对公司警告并罚款200万元，对董事长赵新军、财务总监赵旭飞分别罚款150万元、100万元；公司股票12月4日复牌起被实施其他风险警示，简称变更为“ST天山”。</span></div>
-    <div class="row"><span class="k">涉事企业及行业：</span><span class="v">天山材料股份有限公司（000877，中国建材集团旗下）（建材／水泥）</span></div>
-    <div class="row"><span class="k">舆情分类：</span><span class="v"><span class="tag">④企业违法经营</span></span></div>
-    <div class="row"><span class="k">来源平台：</span><span class="v">中国证券网（上证报）</span></div>
-    <div class="row"><span class="k">来源链接：</span><span class="v"><a href="https://www.cnstock.com/commonDetail/837739" target="_blank" rel="noopener">中国证券网：年报虚增利润1.5亿元，000877戴帽</a></span></div>
-    <div class="row"><span class="k">舆情等级：</span><span class="v">二级（监管处罚+上市公司信披违规+证券类媒体广泛报道）</span></div>
-    <div class="row"><span class="k">节点时间：</span><span class="v">2026-12-04（实施风险警示、简称变更生效日）</span></div>
-    <div class="row"><span class="k">事件首发时间：</span><span class="v">2026-11-04（证监会立案告知）；12-02收到行政处罚事先告知书</span></div>
-  </div>
+  <div class="head"><span class="idx">3</span><h3>浪琴表就代言人争议公开致歉：门店账号"前代言人"言论引粉丝集体维权，赵丽颖工作室发声明</h3><span class="lv lv1">一级</span></div>
+  <table class="f">
+    <tr><td class="k">事件概述</td><td>浪琴某直营店账号回复网友提及"前代言人"，被解读为默认与形象大使赵丽颖合作生变，加之品牌官微对杨紫佩戴浪琴的活动内容"认领"，引发赵丽颖粉丝在品牌官博评论区大规模维权；12月6日赵丽颖工作室发布声明称未收到品牌方正式回应，当晚浪琴官方致歉，称门店回复仅为员工个人言论、不代表品牌立场，将加强团队培训、优化沟通机制。</td></tr>
+    <tr><td class="k">涉事企业及行业</td><td>浪琴表（斯沃琪集团旗下）；消费品/钟表零售</td></tr>
+    <tr><td class="k">舆情分类</td><td>②广告争议（品牌宣传与运营不当引发声誉危机）</td></tr>
+    <tr><td class="k">来源平台</td><td>澎湃新闻</td></tr>
+    <tr><td class="k">来源链接</td><td class="link"><a href="https://www.thepaper.cn/newsDetail_forward_34641609" target="_blank">https://www.thepaper.cn/newsDetail_forward_34641609</a></td></tr>
+    <tr><td class="k">舆情等级</td><td>一级（跨平台持续热搜、知名品牌声誉受创、企业公开回应）</td></tr>
+    <tr><td class="k">节点时间</td><td>2026-12-06（企业致歉回应）</td></tr>
+    <tr><td class="k">事件首发时间</td><td>约2026-12-05（门店账号言论争议曝光）</td></tr>
+  </table>
 </div>
 
 <div class="item">
-  <div class="top"><h3>5. 重庆多部门联合通报食品安全专项成效：查处行政处罚案件5.1万件、捣毁“黑窝点”94处、关闭“幽灵外卖”227家</h3><span class="lv lv2">二级</span></div>
-  <div class="fields">
-    <div class="row"><span class="k">事件概述：</span><span class="v">12月4日重庆市委政法委、市高法院、市检察院、市公安局、市市场监管局等联合举行新闻发布会，通报依法从严查处危害食品安全违法犯罪专项工作成效：全市市场监管系统查处行政处罚案件5.1万件、曝光典型违法案件267件、公布禁业人员447人，公安机关侦破涉肉制品刑事案件242起、捣毁“黑窝点”94处，关闭“幽灵外卖”227家，下一步聚焦火锅食材、肉制品、蔬菜、保健食品、调味品五大领域从严查处。</span></div>
-    <div class="row"><span class="k">涉事企业及行业：</span><span class="v">重庆区域内食品生产经营、外卖餐饮等相关违法主体（食品／餐饮）</span></div>
-    <div class="row"><span class="k">舆情分类：</span><span class="v"><span class="tag">④企业违法经营</span><span class="tag">⑤社会公共安全</span></span></div>
-    <div class="row"><span class="k">来源平台：</span><span class="v">新华网重庆频道（官方发布会）</span></div>
-    <div class="row"><span class="k">来源链接：</span><span class="v"><a href="https://www.cq.news.cn/20261205/e1bc4c0c37d840a394191679544a2e0b/c.html" target="_blank" rel="noopener">新华网重庆：聚焦火锅食材、肉制品等领域 重庆严打危害食品安全违法犯罪</a></span></div>
-    <div class="row"><span class="k">舆情等级：</span><span class="v">二级（省级官方通报+主流媒体报道、区域发酵）</span></div>
-    <div class="row"><span class="k">节点时间：</span><span class="v">2026-12-04（发布会通报日）</span></div>
-    <div class="row"><span class="k">事件首发时间：</span><span class="v">2026-12-04（通报日）</span></div>
-  </div>
+  <div class="head"><span class="idx">4</span><h3>孩子王常德万达店陷交货风波：150余名宝妈40余万元奶粉提不到货，门店称系促销员个人行为已报案</h3><span class="lv lv2">二级</span></div>
+  <table class="f">
+    <tr><td class="k">事件概述</td><td>消费者投诉称，在"孩子王"湖南常德万达店以分期提货方式购买皇家美素佳儿奶粉，自今年11月起无法正常提货，涉及宝妈150余人、货款40余万元；涉事门店回应称事件系促销员个人行为，公司已报案且公安已受理，门店为南京总部旗下直营店。</td></tr>
+    <tr><td class="k">涉事企业及行业</td><td>孩子王（母婴连锁，股票代码301078）常德万达店；母婴零售/快消</td></tr>
+    <tr><td class="k">舆情分类</td><td>①质量投诉（A3集中投诉/集体维权）</td></tr>
+    <tr><td class="k">来源平台</td><td>腾讯新闻（风芒新闻）</td></tr>
+    <tr><td class="k">来源链接</td><td class="link"><a href="https://news.qq.com/rain/a/20261206A0D65S00" target="_blank">https://news.qq.com/rain/a/20261206A0D65S00</a></td></tr>
+    <tr><td class="k">舆情等级</td><td>二级（知名连锁品牌、集体维权、多家媒体报道、已报案）</td></tr>
+    <tr><td class="k">节点时间</td><td>2026-12-06（媒体披露集中投诉及门店回应）</td></tr>
+    <tr><td class="k">事件首发时间</td><td>2026-12-06</td></tr>
+  </table>
 </div>
 
 <div class="item">
-  <div class="top"><h3>6. 黄山景辰文旅未取得食品生产许可擅自分装茶叶、标签标注不实生产信息，被黄山市市监局罚款3000元</h3><span class="lv lv3">三级</span></div>
-  <div class="fields">
-    <div class="row"><span class="k">事件概述：</span><span class="v">黄山市市场监督管理局行政处罚决定书（黄市监处罚〔2026〕196号）公示：黄山景辰文化旅游发展有限公司在仅完成预包装食品销售备案、未取得食品生产许可的情况下，擅自分装散装桂花红茶并自行加贴标注虚假生产商信息的标签对外销售，12月5日处罚信息公示，被罚款3000元。</span></div>
-    <div class="row"><span class="k">涉事企业及行业：</span><span class="v">黄山景辰文化旅游发展有限公司（食品／茶叶零售）</span></div>
-    <div class="row"><span class="k">舆情分类：</span><span class="v"><span class="tag">④企业违法经营</span></span></div>
-    <div class="row"><span class="k">来源平台：</span><span class="v">黄山市市场监督管理局（新浪财经转载公示）</span></div>
-    <div class="row"><span class="k">来源链接：</span><span class="v"><a href="https://finance.sina.com.cn/stock/aigc/bwdt/sjzjxzcf/2026-12-05/doc-inkazrux4875926.shtml" target="_blank" rel="noopener">新浪财经：黄山景辰文旅未取得食品生产许可分装茶叶标不实信息被罚3000元</a></span></div>
-    <div class="row"><span class="k">舆情等级：</span><span class="v">三级（地方公示、小额罚款、个案）</span></div>
-    <div class="row"><span class="k">节点时间：</span><span class="v">2026-12-05（处罚信息公示日）</span></div>
-    <div class="row"><span class="k">事件首发时间：</span><span class="v">2026-11-27（行政处罚决定日期）</span></div>
-  </div>
+  <div class="head"><span class="idx">5</span><h3>海信家电收青岛证监局责令改正决定：会计核算不规范、公司治理存在多项问题</h3><span class="lv lv2">二级</span></div>
+  <table class="f">
+    <tr><td class="k">事件概述</td><td>海信家电12月6日晚间公告，收到青岛证监局《关于对公司采取责令改正监管措施的决定》：存在应收票据会计核算不规范并少记负债、与集团财务公司业务往来管理不规范且受限情况披露不充分、公司治理不规范（年报披露与实际不一致、内幕信息知情人登记管理不规范）三方面问题，被要求30个工作日内提交书面整改报告。</td></tr>
+    <tr><td class="k">涉事企业及行业</td><td>海信家电（000921.SZ/00921.HK）；家电制造业</td></tr>
+    <tr><td class="k">舆情分类</td><td>④企业违法经营（上市公司信披与规范运作问题）</td></tr>
+    <tr><td class="k">来源平台</td><td>证券时报网</td></tr>
+    <tr><td class="k">来源链接</td><td class="link"><a href="https://www.stcn.com/article/detail/4368644.html" target="_blank">https://www.stcn.com/article/detail/4368644.html</a></td></tr>
+    <tr><td class="k">舆情等级</td><td>二级（知名上市公司、监管行政监管措施、企业公告回应）</td></tr>
+    <tr><td class="k">节点时间</td><td>2026-12-06（公司公告收监管措施决定）</td></tr>
+    <tr><td class="k">事件首发时间</td><td>2026-12-06</td></tr>
+  </table>
 </div>
-
-<h2 class="section libai">🎯 立白专项</h2>
-<div class="nodata">本期无新增节点。监测对象：广州立白企业集团／立白科技集团、朝云集团（06606.HK）及旗下品牌（立白、好爸爸、蓝天六必治、威王、超威、贝贝健、西兰），创始人陈凯旋及家族成员。已按统一检索式完成品牌线、黑猫站内、家族成员（陈凯旋／陈凯臣）纠纷诉讼线检索，窗口内（12-04 08:00起）未发现新处罚、新点名、新集中投诉或家族舆情节点；历史线索（商标维权判决、香衣片个案投诉）无新处置节点，转入持续跟踪区。</div>
-
-<h2 class="section fu">🆕 当日新发（辅榜，1条）</h2>
 
 <div class="item">
-  <div class="top"><h3>7. VOGUE编辑将大三学生求职邮件挂网配文“扶贫中”引众怒：主编凌晨道歉、官方声明停职、涉事编辑离职，话题冲上热搜</h3><span class="lv lv1">一级</span></div>
-  <div class="fields">
-    <div class="row"><span class="k">事件概述：</span><span class="v">12月5日，《VOGUE服饰与美容》编辑将一名大三学生咨询实习的求职邮件截图公开发至社交平台并配文“扶贫中”，且打码不完整致学生信息泄露，迅速引发全网热议并冲上热搜。当晚主编刘冲凌晨发文道歉并邀请当事学生实习；运营主体康仕广告（上海）有限公司12月5日发布声明称员工张某某存在严重违规行为已停职处分，随后确认其已离职，涉事编辑亦两次公开发文致歉。</span></div>
-    <div class="row"><span class="k">涉事企业及行业：</span><span class="v">康仕广告（上海）有限公司（《VOGUE服饰与美容》运营方）（时尚媒体／广告）</span></div>
-    <div class="row"><span class="k">舆情分类：</span><span class="v"><span class="tag">②广告争议</span>（品牌不当言论冒犯+当事人信息泄露+公关危机）</span></div>
-    <div class="row"><span class="k">来源平台：</span><span class="v">澎湃新闻</span></div>
-    <div class="row"><span class="k">来源链接：</span><span class="v"><a href="https://www.thepaper.cn/newsDetail_forward_34634412" target="_blank" rel="noopener">澎湃新闻：VOGUE“挂人”编辑张某某已被停职，将对其进行处分</a></span></div>
-    <div class="row"><span class="k">舆情等级：</span><span class="v">一级（跨平台持续热搜+知名品牌声誉受损+企业公开回应）</span></div>
-    <div class="row"><span class="k">节点时间：</span><span class="v">2026-12-05（当日新发：凌晨曝光发酵、下午官方声明）</span></div>
-    <div class="row"><span class="k">事件首发时间：</span><span class="v">2026-12-05（首次曝光日）</span></div>
-  </div>
+  <div class="head"><span class="idx">6</span><h3>京津冀三地消协发布除醛果冻/除醛仪宣称规范，公开批评沫檬、山山、优家源、ZHANJIE等品牌整改迟缓</h3><span class="lv lv2">二级</span></div>
+  <table class="f">
+    <tr><td class="k">事件概述</td><td>京津冀三地消协组织联合《中国消费者报》发布《除醛果冻及除醛仪产品宣称规范及平台审核指引》，并基于前期核查约谈情况，对整改进度迟缓的沫檬、山山、优家源、ZHANJIE等品牌生产企业公开批评，同时将侵害消费者权益问题向行政部门反映；指引要求除醛率宣称须完整标注试验条件、禁止虚标"99.99%除醛率"、禁止将臭氧模糊写作"活性氧""超氧"等。</td></tr>
+    <tr><td class="k">涉事企业及行业</td><td>沫檬、山山、优家源、ZHANJIE等除醛产品生产企业及电商平台；家居环保/日用消费品</td></tr>
+    <tr><td class="k">舆情分类</td><td>②广告争议（虚假宣称，A3消协约谈/公开批评）</td></tr>
+    <tr><td class="k">来源平台</td><td>红商网</td></tr>
+    <tr><td class="k">来源链接</td><td class="link"><a href="http://www.redsh.com/pinpai/20261206/120847.shtml" target="_blank">http://www.redsh.com/pinpai/20261206/120847.shtml</a></td></tr>
+    <tr><td class="k">舆情等级</td><td>二级（多地消协联合行动、多品牌被点名、企业公开整改压力）</td></tr>
+    <tr><td class="k">节点时间</td><td>2026-12-06（《指引》发布与公开批评）</td></tr>
+    <tr><td class="k">事件首发时间</td><td>2026年初（《中国消费者报》系列调查报道首曝，本条按消协处置节点收录）</td></tr>
+  </table>
 </div>
 
-<h2 class="section track">⏳ 持续跟踪区（不占收录数，2条）</h2>
-<div class="item track-item">
-  <div class="top"><h3>T1. 立白集团商标维权惩罚性赔偿判决持续传播：侵权者“换马甲”重复侵权被判赔4万元</h3><span class="lv lv3">三级（跟踪）</span></div>
-  <div class="fields">
-    <div class="row"><span class="k">要点：</span><span class="v">上海杨浦法院判决某日用百货店赔偿立白集团经济损失及合理开支4万元并适用惩罚性赔偿（11月27日经上海法治报报道后持续在法律／知识产权类媒体传播）。窗口内无新节点，判决执行与示范报道仍在办，纳入立白线持续观察。<a href="https://www.jdsb.cn/shownews/15679" target="_blank" rel="noopener">标谷网报道</a></span></div>
-  </div>
+<div class="item">
+  <div class="head"><span class="idx">7</span><h3>海南省市场监管局通报19批次食品抽检不合格：涉添加剂超范围、农兽药残留超标等</h3><span class="lv lv3">三级</span></div>
+  <table class="f">
+    <tr><td class="k">事件概述</td><td>海南省市场监督管理局发布2026年第21期食品抽检不合格通报，19批次样品不合格，问题涉及虾干检出胭脂红/日落黄、红糖总糖分不达标、芒果与百香果农残超标、薯片三氯蔗糖超范围使用、饼干过氧化值超标、包装饮用水铜绿假单胞菌超标等；当地市场监管部门已组织核查处置。</td></tr>
+    <tr><td class="k">涉事企业及行业</td><td>琼海嘉积椰鳌食品厂、凌源市嘉诚食品有限公司、海口远大购物中心等多家销售/生产企业；食品行业</td></tr>
+    <tr><td class="k">舆情分类</td><td>①质量投诉（A1抽检不合格公示）</td></tr>
+    <tr><td class="k">来源平台</td><td>南海网/南国都市报</td></tr>
+    <tr><td class="k">来源链接</td><td class="link"><a href="https://www.hinews.cn/page?n=2850577" target="_blank">https://www.hinews.cn/page?n=2850577</a></td></tr>
+    <tr><td class="k">舆情等级</td><td>三级（地方监管通报、区域传播）</td></tr>
+    <tr><td class="k">节点时间</td><td>2026-12-06（省局通报发布）</td></tr>
+    <tr><td class="k">事件首发时间</td><td>2026-12-06</td></tr>
+  </table>
 </div>
-<div class="item track-item">
-  <div class="top"><h3>T2. 京津冀三地消协公开批评除醛产品整改迟缓品牌（沫檬、山山、优家源、ZHANJIE），问题已移交行政部门</h3><span class="lv lv2">跟踪</span></div>
-  <div class="fields">
-    <div class="row"><span class="k">要点：</span><span class="v">三地消协12月3日联合发布《除醛果冻及除醛仪产品宣称规范及平台审核指引》并公开批评整改迟缓品牌、将侵权问题向行政部门反映（发布日12-03在窗口外，故未列主榜）。行政部门核查处置节点待观察，若窗口内出现立案/处罚公示将升级收录。<a href="https://www.bjnews.com.cn/detail/1796268691129915.html" target="_blank" rel="noopener">新京报报道</a></span></div>
-  </div>
+
+<div class="item">
+  <div class="head"><span class="idx">8</span><h3>郴州市市场监管局公布5起网络餐饮食品安全典型案例：虚假许可入网、无证生产糕点等被查处</h3><span class="lv lv3">三级</span></div>
+  <table class="f">
+    <tr><td class="k">事件概述</td><td>郴州市市场监管局日前公布第四批网络餐饮食品安全专项整治典型案例：某餐饮店伪造《食品小经营许可证》入驻美团、淘宝闪购被没收违法所得并罚款；某糕点店未取得食品生产许可在员工休息室后扩建约300平方米车间无证加工糕点被查处；另有平台未建培训考核机制、烧烤店屡改未改、餐厅用过期原料制售食品等，均被责令改正并处罚。</td></tr>
+    <tr><td class="k">涉事企业及行业</td><td>郴州苏仙区某餐饮店、北湖区某糕点店、安仁某科贸公司等5家经营主体；餐饮/食品行业</td></tr>
+    <tr><td class="k">舆情分类</td><td>④企业违法经营（无证生产、虚假资质入网，A1处罚公示/典型案例公布）</td></tr>
+    <tr><td class="k">来源平台</td><td>新湖南（湖南日报）</td></tr>
+    <tr><td class="k">来源链接</td><td class="link"><a href="https://www.hunantoday.cn/news/xhn/202612/34442423.html" target="_blank">https://www.hunantoday.cn/news/xhn/202612/34442423.html</a></td></tr>
+    <tr><td class="k">舆情等级</td><td>三级（地方典型案例公布、讨论有限）</td></tr>
+    <tr><td class="k">节点时间</td><td>2026-12-06（典型案例对外公布）</td></tr>
+    <tr><td class="k">事件首发时间</td><td>2026-12-06</td></tr>
+  </table>
+</div>
+
+<h2 class="sec">🎯 立白专项</h2>
+<div class="note">本期无新增节点。已按立白线统一检索式核查：广州立白企业集团/立白科技集团、朝云集团（06606.HK）及旗下立白、好爸爸、蓝天六必治、威王、超威、贝贝健、西兰品牌，陈凯旋、陈凯臣等家族成员，窗口 [12-05 08:02, 12-07 08:02] 内未发现企业声誉负面、家族成员舆情、集中投诉、产品宣传不当、管理不当或政府查处等新处置节点（"90元洗衣液标6.9元强制退款"事件道歉节点为2026年1月23日，属旧闻平台重推，不计入）。本期立白专项条数：0。</div>
+
+<h2 class="sec">🆕 当日新发（辅榜）</h2>
+<div class="note">辅榜口径：窗口内首次曝光的质量/生产安全事件、广告争议首发、企业违法经营曝光，占收录总数 27.3%。</div>
+
+<div class="item">
+  <div class="head"><span class="idx">9</span><h3>药企渠道护肤品牌百肤邦年内第三张罚单曝光：维E霜微生物超标被从重处罚，生产企业曾违反停产承诺</h3><span class="lv lv2">二级</span></div>
+  <table class="f">
+    <tr><td class="k">事件概述</td><td>行业媒体青眼12月6日从福建省药监局获悉：福建省海乐威生物工程有限公司生产的"百肤邦凡士林维生素E尿素霜"菌落总数、霉菌和酵母菌总数不符合《化妆品安全技术规范》，被没收涉案产品93盒并罚款4.4万元。处罚决定书显示该批不合格产品系在生产质量管理体系被判定存在严重缺陷、整改未完成期间违反停产承诺生产，监管部门从重处罚；这是海乐威年内第三张罚单，累计罚没超84万元，此前还有未按GMP组织生产、未经许可生产蜡基化妆品（罚没约76万元）等问题。</td></tr>
+    <tr><td class="k">涉事企业及行业</td><td>福建省海乐威生物工程有限公司（百肤邦品牌）；化妆品/日化</td></tr>
+    <tr><td class="k">舆情分类</td><td>①质量投诉（微生物不合格、生产合规缺陷）</td></tr>
+    <tr><td class="k">来源平台</td><td>新浪财经（转青眼）</td></tr>
+    <tr><td class="k">来源链接</td><td class="link"><a href="https://finance.sina.com.cn/roll/2026-12-06/doc-inkcfapi3876827.shtml" target="_blank">https://finance.sina.com.cn/roll/2026-12-06/doc-inkcfapi3876827.shtml</a></td></tr>
+    <tr><td class="k">舆情等级</td><td>二级（行业媒体深度曝光、年内多次受罚、知名药房渠道品牌）</td></tr>
+    <tr><td class="k">事件发生时间</td><td>2026-12-06（媒体窗口内首次披露；处罚决定作出日为2026-11-23，超出主榜节点窗口，按辅榜首发口径收录）</td></tr>
+  </table>
+</div>
+
+<div class="item">
+  <div class="head"><span class="idx">10</span><h3>多地曝光连锁生鲜超市"染色榴莲"：人工上色掩盖生青果、染液渗入果肉涉嫌消费欺诈</h3><span class="lv lv3">三级</span></div>
+  <table class="f">
+    <tr><td class="k">事件概述</td><td>福州、深圳等多地消费者举报连锁生鲜超市售卖染色榴莲：商家通过果壳人工染色修饰外观，掩盖果实生青、品质不佳问题，染色液体渗透果壳侵入果肉致口感发硬；乱象曝光后引发全网热议，市场监管部门已介入核查生鲜水果"美化"造假问题。</td></tr>
+    <tr><td class="k">涉事企业及行业</td><td>多地连锁生鲜超市经营主体；生鲜零售/食品</td></tr>
+    <tr><td class="k">舆情分类</td><td>④企业违法经营（以次充好、消费欺诈）</td></tr>
+    <tr><td class="k">来源平台</td><td>微信公众号「食品舆情观察」周报汇总（12-05事件）</td></tr>
+    <tr><td class="k">来源链接</td><td class="link"><a href="https://mp.weixin.qq.com/s?__biz=Mzg4OTU5NDYzMg==&mid=2247484335&idx=1&sn=38d60c1ce8d68d2b96679db85c8f04c2&chksm=cee564a8eca47cc7fd4c35e0307d3549121bc4de52db6b77a2e73dd9712937b838a2ef471bfa#rd" target="_blank">mp.weixin.qq.com（食品舆情观察 2026.11.30-12.06）</a></td></tr>
+    <tr><td class="k">舆情等级</td><td>三级（多地点状曝光、监管介入初期）</td></tr>
+    <tr><td class="k">事件发生时间</td><td>2026-12-05（窗口内首次曝光）</td></tr>
+  </table>
+</div>
+
+<div class="item">
+  <div class="head"><span class="idx">11</span><h3>古茗"买一送一"小程序被挤爆卡死引发消费者不满，企业回应称参与人数多于往年</h3><span class="lv lv3">三级</span></div>
+  <table class="f">
+    <tr><td class="k">事件概述</td><td>茶饮品牌古茗12月5日至6日开展冬季买一送一活动，活动期间小程序大量排队、下单失败、支付异常，有消费者反映排队长达一个半小时后被清空需重新排队，相关吐槽在社交平台集中出现；古茗12月6日回应称"今年消费者热情更高、参与人多"。</td></tr>
+    <tr><td class="k">涉事企业及行业</td><td>古茗（茶饮连锁）；餐饮/现制茶饮</td></tr>
+    <tr><td class="k">舆情分类</td><td>②广告争议（促销活动履约争议、消费体验投诉）</td></tr>
+    <tr><td class="k">来源平台</td><td>新浪科技（腾讯网转载）</td></tr>
+    <tr><td class="k">来源链接</td><td class="link"><a href="https://so.html5.qq.com/page/real/search_news?docid=70000021_9206b15024490052" target="_blank">腾讯网：古茗回应"买一送一活动小程序卡死"</a></td></tr>
+    <tr><td class="k">舆情等级</td><td>三级（单次促销争议、企业已回应、热度有限）</td></tr>
+    <tr><td class="k">事件发生时间</td><td>2026-12-05（活动期首发，12-06企业回应）</td></tr>
+  </table>
+</div>
+
+<h2 class="sec">⏳ 持续跟踪区（不占收录数）</h2>
+<div class="track">
+  <ul>
+    <li><b>市场监管总局67批次食品抽检不合格通报</b>（成文12-02、发布12-04，节点在窗口外）：12-06央视财经及全网仍在密集转载，涉及山葡萄酒着色剂超标、方便面酸价超标等多家企业，核查处置仍在进行，热度未退。</li>
+    <li><b>花洛莉亚"擦边"广告被罚2.5万元后续</b>（处罚公示12-03，窗口外）：12-05律师公开批评"处罚力度较轻、难以形成威慑"，引发关于低违法成本的讨论，话题热度延续。</li>
+    <li><b>天山股份信披违法被罚450万元并实施ST</b>（12-02公告收事先告知书、12-04复牌变更"ST天山"，节点在窗口外）：控股股东关联方同步增持1.5亿元以上，整改与股价影响仍在跟踪。</li>
+  </ul>
 </div>
 
 <footer>
-  <p><b>合规声明：</b>本报告仅基于公开渠道信息整理，用于企业舆情研究参考，不构成任何投资建议或事实认定结论。涉个人权益与职场不当行为类内容仅依据官方通报与权威媒体中性陈述，不渲染细节、不传播未经证实信息、不展示可识别个人隐私信息。所有事件时间以监管公示、官方发布或权威报道载明的节点时间为准；无法确认精确时间的信息已按时效规则剔除。链接内容以来源平台为准。</p>
-  <p>生成时间：2026-12-06 08:00–08:15（GMT+8）｜监测窗口：2026-12-04 08:00 至 2026-12-06 08:00｜收录8条：主榜6（A1×4、A2×1、A3×1）、辅榜1、立白专项0</p>
-  <p>历史归档：<a href="https://github.com/caruso72/fenxi" target="_blank" rel="noopener">github.com/caruso72/fenxi</a></p>
+  <b>合规声明：</b>本报告基于公开渠道信息整理，仅用于企业舆情监测参考，不构成任何投资建议或事实认定结论。涉性骚扰/猥亵类信息仅基于官方通报与权威报道作中性陈述，不渲染细节、不传播未经证实信息、不展示受害者可识别信息。所有条目均经时效核验（双轨制：主榜/立白专项按处置节点时间，辅榜按首次曝光时间），链接以发布时点为准。数据来源：监管官网、央媒、主流媒体及公开投诉平台。生成时间：2026-12-07 08:04（GMT+8）。历史归档：<a href="https://github.com/caruso72/fenxi" style="color:#2b5c8f;">github.com/caruso72/fenxi</a>
 </footer>
 
 </div>
